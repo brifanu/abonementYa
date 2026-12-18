@@ -16,9 +16,9 @@
 </head>
 <body><main>
 <header><div><h1>Калькулятор абонемента Яндекса</h1><p>Выгода для клиента и устойчивость бюджета</p></div><button id="reset" type="button">Сбросить</button></header>
-<div class="mode top-mode" role="group" aria-label="Режим планирования"><button type="button" id="annualMode" class="selected" aria-pressed="true">За весь период</button><button type="button" id="monthlyMode" aria-pressed="false">Помесячный расчет</button></div>
 <div class="layout">
 <aside class="panel parameters"><h2>Параметры</h2>
+<div class="mode" role="group" aria-label="Режим планирования"><button type="button" id="annualMode" class="selected" aria-pressed="true">За период</button><button type="button" id="monthlyMode" aria-pressed="false">По месяцам</button></div>
 
 <div class="field"><label for="fee">Стоимость абонемента</label><div class="entry"><input id="fee" type="number" min="0" step="0.01" value="30"><span>млн ₽</span></div></div>
 <div class="field"><label for="budget">Бюджет клиента, включая абонемент</label><div class="entry"><input id="budget" type="number" min="0" step="0.01" value="112.4"><span>млн ₽</span></div><div class="hint" id="budgetHint">За весь срок действия, включая стоимость абонемента.</div></div>
