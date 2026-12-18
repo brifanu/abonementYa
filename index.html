@@ -15,6 +15,8 @@
 
 /* Keep the same content column width in both planning modes. */
 html{scrollbar-gutter:stable}main{width:100%;min-width:0}.layout{min-width:0}.content{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}.content>*{min-width:0;max-width:100%}.panel,.parameters,.cards,.two,.monthsummary,.qualify-scale{min-width:0}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two>*{min-width:0}.scroll,.monthly-chart-scroll{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}.monthly-chart{width:max-content;min-width:100%;max-width:none}.monthtable{width:100%;min-width:max-content}.cumrow{min-width:0}.qualify-heading>div{min-width:0}.qualify-current{overflow-wrap:anywhere}.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.hero>div{min-width:0}.hero h2{overflow-wrap:anywhere}@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.content{width:100%;min-width:0}}
+
+.scenario-control{padding:12px 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 12px;min-height:90px}.scenario-control .hint{min-height:28px}.scenario-control label{font-size:12px}.scenario-control .rangehead{gap:8px}.scenario-control output{white-space:nowrap}
 </style>
 </head>
 <body><main>
@@ -29,9 +31,6 @@ html{scrollbar-gutter:stable}main{width:100%;min-width:0}.layout{min-width:0}.co
 <div class="field"><label for="discount">Ставка начисления кешбэка</label><div class="entry"><input id="discount" type="number" min="0" max="99" step="0.1" value="30"><span>%</span></div><div class="hint">От участвующих откруток денег и кешбэка.</div></div>
 <div class="field"><div class="rangehead"><label for="share">Доля участвующих размещений</label><output id="shareVal"></output></div><input id="share" type="range" min="0" max="100" step="1" value="100"><div class="hint">Доля денежного рекламного бюджета после оплаты абонемента.</div></div>
 <div class="field"><div class="rangehead"><label for="usage">Использование кешбэка</label><output id="usageVal"></output></div><input id="usage" type="range" min="0" max="100" step="1" value="100"><div class="hint">Доля начисленного КБ, которую успевает открутить клиент на каждом цикле.</div></div>
-<div class="rule"></div>
-<div class="field"><div class="rangehead"><label for="cut">Сокращение бюджета</label><output id="cutVal"></output></div><input id="cut" type="range" min="0" max="50" step="1" value="0"><div class="hint" id="cutHint">Сокращение общего бюджета при фиксированной стоимости абонемента.</div></div>
-<div class="field"><label for="target">Целевая фактическая скидка</label><div class="entry"><input id="target" type="number" min="0" max="99" step="1" value="15"><span>%</span></div></div>
 <p class="note">Все суммы без НДС, в сопоставимых ценах. Данные не отправляются на сервер.</p>
 <div id="error" class="error" role="alert"></div>
 </aside>
@@ -69,8 +68,8 @@ html{scrollbar-gutter:stable}main{width:100%;min-width:0}.layout{min-width:0}.co
 <div class="chartrow"><div class="barlabel"><span>Общие расходы</span><b id="barSpend">—</b></div><div class="track" id="spendBar"><div class="seg fee" id="feeSeg"></div><div class="seg live" id="spendCashSeg"></div></div></div>
 <div class="chartrow"><div class="barlabel"><span>Рекламные размещения</span><b id="barVolume">—</b></div><div class="track" id="volumeBar"><div class="seg live" id="liveSeg"></div><div class="seg cashback" id="kbSeg"></div></div></div>
 <div class="legend"><span><i class="fee"></i>Абонемент</span><span><i class="live"></i>Живые деньги</span><span><i class="cashback"></i>Кешбэк</span></div><div class="insight" id="insight"></div></div>
-<div class="two"><div class="panel"><h2>Сценарии сокращения бюджета</h2><p class="monthhint" id="scenarioHint" hidden>Дополнительное общее сокращение от бюджета с учетом индивидуальных сокращений.</p><div class="scroll"><table><thead><tr><th>Сокращение</th><th>Бюджет</th><th>Выгода</th><th>Скидка</th></tr></thead><tbody id="scenarios"></tbody></table></div></div>
-<div class="panel"><h2>Бюджет под целевую скидку</h2><div class="scroll"><table><thead><tr><th>Скидка</th><th>Бюджет</th><th>Выгода</th></tr></thead><tbody id="targets"></tbody></table></div></div></div>
+<div class="two"><div class="panel"><h2>Сценарии сокращения бюджета</h2><div class="field scenario-control"><div class="rangehead"><label for="cut">Сокращение бюджета</label><output id="cutVal"></output></div><input id="cut" type="range" min="0" max="50" step="1" value="0"><div class="hint" id="cutHint">Сокращение общего бюджета при фиксированной стоимости абонемента.</div></div><p class="monthhint" id="scenarioHint" hidden>Дополнительное общее сокращение от бюджета с учетом индивидуальных сокращений.</p><div class="scroll"><table><thead><tr><th>Сокращение</th><th>Бюджет</th><th>Выгода</th><th>Скидка</th></tr></thead><tbody id="scenarios"></tbody></table></div></div>
+<div class="panel"><h2>Бюджет под целевую скидку</h2><div class="field scenario-control"><div class="rangehead"><label for="target">Желаемая скидка клиента</label><output id="targetVal" for="target"></output></div><input id="target" type="range" min="0" max="99" step="1" value="15"><div class="hint">Фактическая скидка с учетом стоимости абонемента.</div></div><div class="scroll"><table><thead><tr><th>Скидка</th><th>Бюджет</th><th>Выгода</th></tr></thead><tbody id="targets"></tbody></table></div></div></div>
 <div class="panel"><details><summary>Методология и ограничения модели</summary><p>Общий бюджет B включает абонемент A. Живые открутки = B − A. Доля участвующих размещений s применяется к живым откруткам. Ставка начисления d и доля использования u задают эффективный коэффициент q = d × u.</p><p><code>КБ = (B − A) × s × q / (1 − q)</code>. Предполагается, что использованный КБ размещается на участвующих продуктах и на него повторно начисляется КБ. Отдельные сроки и лимиты начисления не моделируются.</p><p><code>Объем рекламы V = B − A + КБ</code>; чистая выгода = V − B; фактическая скидка = (V − B) / V; прирост объема = (V − B) / B.</p><p>Точка окупаемости достигается, когда использованный КБ равен стоимости абонемента. Модель не учитывает отдельные ставки на геомедийные продукты, индивидуальные скидки, комиссии, сроки начисления и ограничения договора. Порог коммерческой привлекательности задается пользователем; он не является условием Яндекса.</p><p>Стартовые параметры представляют условный пример, а не опубликованный тариф. При неполном использовании КБ модель является сценарной оценкой, не прогнозом фактических начислений.</p></details></div>
 </section></div><p class="foot">Расчетная модель для оценки рекламных инвестиций</p></main>
 <script>
@@ -132,7 +131,7 @@ const monthlyInvalid=m&&monthly.some(row=>!Number.isFinite(row.budget)||row.budg
 const totals=m?monthlyTotals(monthly):null;
 if(m&&!monthlyInvalid){$('fee').value=Number(totals.fee.toFixed(6));$('budget').value=Number(totals.budget.toFixed(6))}
 const A=get('fee'),B=m&&!monthlyInvalid?totals.base:get('budget');
-for(const id of ['share','usage','cut'])set(id+'Val',fmt(get(id))+'%');
+for(const id of ['share','usage','cut','target'])set(id+'Val',fmt(get(id))+'%');
 const error=$('error'); const invalid=monthlyInvalid||![A,B,months,d,s,u,c,t].every(Number.isFinite)||A<0||B<0||months<1||months>120||!Number.isInteger(months)||d<0||d>=1||t<0||t>=1;
 if(invalid){updateQualification(NaN,false);error.textContent='Проверьте параметры: суммы неотрицательные, срок от 1 до 120 месяцев, ставки от 0 до 99%.';error.classList.add('show');$('results').style.opacity='.35';return}
 $('results').style.opacity='1';
